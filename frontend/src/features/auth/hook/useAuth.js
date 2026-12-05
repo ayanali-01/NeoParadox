@@ -26,7 +26,9 @@ export const useAuth = () => {
             dispatch(setuser(data.user))
         } catch (err) {
             dispatch(setuser(null))
-            console.log(err)
+            if (err.response?.status !== 401) {
+                console.error("Failed to restore authenticated session:", err)
+            }
         } finally {
             dispatch(setloading(false))
         }

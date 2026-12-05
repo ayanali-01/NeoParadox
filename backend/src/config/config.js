@@ -3,7 +3,13 @@ import { config } from "dotenv";
 config()
 
 const FRONTEND_URL = (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/+$/, "")
-const BACKEND_URL = (process.env.BACKEND_URL || "http://localhost:3000").replace(/\/+$/, "")
+// Vercel exposes the current deployment hostname through VERCEL_URL. Prefer an
+// explicit BACKEND_URL so OAuth can use the stable production domain, but avoid
+// falling back to localhost when the app is deployed.
+const vercelBackendUrl = process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : null
+const BACKEND_URL = (process.env.BACKEND_URL || vercelBackendUrl || "http://localhost:3000").replace(/\/+$/, "")
 
     if(!process.env.MONGO_URI){
         throw new Error("uri is not in enviroment-variable")

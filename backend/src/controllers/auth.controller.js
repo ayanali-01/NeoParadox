@@ -2,10 +2,12 @@ import usermodel from "../models/user.model.js";
 import jwt from "jsonwebtoken"
 import { Config } from "../config/config.js"; 
 
+const isProduction = process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL)
+
 const authCookieOptions = {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
         maxAge: 7 * 24 * 60 * 60 * 1000
 }
 
